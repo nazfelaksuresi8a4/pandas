@@ -1,0 +1,42 @@
+#from sklearn.model_selection import train_test_split
+#from keras.models import Sequential
+#from keras.layers import Dense
+import pandas as pd 
+
+df = pd.read_csv(r"C:\Users\alper\Desktop\adult.csv")
+
+cols = df.columns
+colarr = []
+locs = []
+droppedcols = []
+exceptions = [None]
+
+for col in cols:
+    if col.strip().isdigit() == False:
+        colarr.append(col)
+    else:
+        droppedcols.append(col)
+
+for locq in colarr:
+    try:
+        locs.append(df.loc(axis=1)[locq])
+
+    except Exception as e:
+        exceptions = []
+
+        exceptions.append(e)
+
+user_inp = input('Kaçıncı kolonu istiyorsun: ')
+
+if user_inp.strip().isdigit() == True:
+    user_inp_dat = int(user_inp)
+    try:
+        colf = locs[user_inp_dat - 1]
+
+        print(colf)
+    
+    except Exception as e0:
+        print(f'yanlış bir değer girdiniz hata:  {e0}')
+
+if exceptions[0] is not None:
+    print(f'excepiton found: {exceptions}')
